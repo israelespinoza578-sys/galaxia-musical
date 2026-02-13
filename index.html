@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Galaxia Musical</title>
+    <style>
+        /* Estilos para que la galaxia ocupe toda la pantalla */
+        body { margin: 0; background: #000; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        canvas { display: block; }
+        
+        /* Estilo del botón de control */
+        #ui-controles {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+        
+        button {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        button:hover { 
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui-controles">
+        <button id="btnPlay">✨ INICIAR GALAXIA Y MÚSICA ✨</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <audio id="musicaFondo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const btn = document.getElementById('btnPlay');
+        const audio = document.getElementById('musicaFondo');
+
+        let w, h;
+        const estrellas = [];
+        
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Crear 250 estrellas con diferentes velocidades
+        for(let i = 0; i < 250; i++) {
+            estrellas.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                size: Math.random() * 2.5,
+                speed: Math.random() * 0.8 + 0.2,
+                opacity: Math.random()
+            });
+        }
+
+        function animar() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, w, h);
+            
+            estrellas.forEach(e => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${e.opacity})`;
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+                ctx.fill();
